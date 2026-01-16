@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-sanity"
+version = "0.1.0"
+description = "media sanity checker: mismatched extensions, basic header checks, optional deep checks"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "bella"}]
+keywords = ["media", "mp3", "mp4", "jpg", "png", "corruption", "sanity"]
+
+[project.optional-dependencies]
+deep = ["Pillow>=10.0", "mutagen>=1.47"]
+
+[project.scripts]
+media-sanity = "media_sanity.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
